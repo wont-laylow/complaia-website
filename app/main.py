@@ -44,15 +44,21 @@ async def waitlist_get(request: Request):
 @app.post("/waitlist", include_in_schema=False)
 async def waitlist_post(
     request: Request,
-    name: str = Form(""),
+    first_name: str = Form(...),
+    last_name: str = Form(""),
     email: str = Form(...),
-    role: str = Form(""),
+    role: str = Form(...),
     notes: str = Form(""),
 ):
   # TODO: save to Google Sheet / database / email service
   # For now, just log to the console so it doesn't break
-  print("New waitlist signup:", {"name": name, "email": email, "role": role, "notes": notes})
-
+  print("New waitlist signup:", {
+        "first_name": first_name,
+        "last_name": last_name,
+        "email": email,
+        "role": role,
+        "notes": notes
+    })
   return RedirectResponse(url="/thank-you", status_code=303)
 
 

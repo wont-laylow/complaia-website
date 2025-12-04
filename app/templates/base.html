@@ -14,18 +14,18 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
+      <a href="{{ url_for('home') }}" class="brand">
         <img
           src="/static/images/logo.png"
           alt="Osagyefo Esq logo"
           class="logo"
         >
-        <span class="brand-name">Osagyefo Esq</span>
-      </div>
+        <span class="brand-name">OSAGYEFO ESQ</span>
+      </a>
       <nav class="nav">
-        <a href="#hero" class="nav-link">Home</a>
-        <a href="#features" class="nav-link">Features</a>
-        <a href="#about" class="nav-link">About</a>
+        <a href="/" class="nav-link">Home</a>
+        <a href="{{ url_for('home') }}#features" class="nav-link">Features</a>
+        <a href="{{ url_for('home') }}#about" class="nav-link">About</a>
       </nav>
     </div>
   </header>

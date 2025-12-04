@@ -60,15 +60,21 @@ body {
 .brand {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.05rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand:hover {
+  opacity: 0.85;
 }
 
 .logo {
-  width: 70px;
-  height: 70px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--blue-main);
+  /* background: var(--blue-main); */
 }
 
 .brand-name {
@@ -137,6 +143,13 @@ body {
   color: var(--text-muted);
 }
 
+.hero-buttons {
+  display: flex;
+  gap: 2.5rem;   
+  flex-wrap: wrap;
+  margin-top: 1rem; 
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -164,6 +177,7 @@ body {
 
 .section {
   padding: 3rem 0;
+  
 }
 
 .section-alt {
@@ -217,7 +231,7 @@ body {
 /* Footer */
 
 .site-footer {
-  margin-top: auto;
+  margin-top: 50px;
   padding: 1.5rem 0;
   background: rgba(15, 59, 115, 0.96);
   color: var(--white);
@@ -239,6 +253,27 @@ body {
   border-radius: 16px;
   border: 1px solid rgba(15, 59, 115, 0.06);
   box-shadow: 0 8px 20px rgba(22, 78, 140, 0.08);
+}
+
+.waitlist-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center; 
+  padding-top: 50px;  /* horizontal center */
+  justify-content: center; /* vertical center (optional) */
+  min-height: 70vh;      /* adjust height */
+  text-align: center;    /* center text */
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-row .form-field {
+  flex: 1;
+  min-width: 140px;
 }
 
 .form-field {

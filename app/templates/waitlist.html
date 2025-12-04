@@ -1,24 +1,23 @@
 {% extends "base.html" %}
 
-{% block title %}Join the waitlist – Osagyefo Esq{% endblock %}
-
 {% block content %}
-<section class="section">
-  <div class="container">
-    <h1 class="section-title">Join the Osagyefo Esq waitlist</h1>
-    <p class="about-text" style="margin-bottom: 1.5rem;">
-      Be the first to try Osagyefo Esq when we open early access. We’ll only email you
-      when there’s something meaningful to share.
-    </p>
+<section class="waitlist-page">
+  <h1 class="section-title">Be the first to try out Osagyefo Esq.</h1>
+  
 
     <form method="post" action="/waitlist" class="waitlist-form">
       <div class="form-field">
-        <label for="name">Name (optional)</label>
-        <input id="name" name="name" type="text" placeholder="Ama Mensah">
+        <label for="first_name">First Name </label>
+        <input id="first_name" name="first_name" type="text" placeholder="Ama">
       </div>
 
       <div class="form-field">
-        <label for="email">Email address</label>
+        <label for="last_name">Last Name (optional)</label>
+        <input id="last_name" name="last_name" type="text" placeholder="Mensah">
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email Address</label>
         <input id="email" name="email" type="email" required placeholder="you@example.com">
       </div>
 
