@@ -57,7 +57,7 @@ if not GOOGLE_SHEET_URL:
     logger.error("GOOGLE_SHEET_URL is not set")
     raise RuntimeError("GOOGLE_SHEET_URL is not set")
 
-logger.info(f"Connecting to Google Sheet: {GOOGLE_SHEET_URL}")
+logger.info(f"Connecting to Google Sheet")
 sheet = gc.open_by_url(GOOGLE_SHEET_URL).sheet1
 logger.info("Successfully connected to Google Sheet") 
 
@@ -136,7 +136,7 @@ async def waitlist_post(
         notes,
     ]
 
-    # 2. Append to Google Sheet
+    # Append to Google Sheet
     try:
         sheet.append_row(row)
         logger.info(f"Successfully added waitlist entry to Google Sheet for email: {email}")
@@ -146,7 +146,7 @@ async def waitlist_post(
             exc_info=True
         )
 
-    # 3. Redirect to thank you page
+    # Redirect to thank you page
     return RedirectResponse(url="/thank-you", status_code=303)
 
 
