@@ -1,0 +1,15 @@
+name: Ping Osagyefo app
+
+on:
+  schedule:
+    - cron: "*/14 * * * *"  # every 14 minutes (UTC)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Ping Render app
+        run: |
+          curl -fsS https://osagyefo-webiste.onrender.com/ || exit 1
