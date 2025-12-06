@@ -12,4 +12,4 @@ jobs:
     steps:
       - name: Ping Render app
         run: |
-          curl -fsS https://osagyefo-webiste.onrender.com/ || exit 1
+          curl -fsS https://osagyefo-webiste.onrender.com/ || true
