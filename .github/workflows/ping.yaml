@@ -1,9 +1,9 @@
 name: Ping Osagyefo app
 
-on:
-  schedule:
-    - cron: "*/14 * * * *"  # every 14 minutes (UTC)
-  workflow_dispatch:
+on: []
+  # schedule:
+  #   - cron: "*/14 * * * *"  # every 14 minutes (UTC)
+  # workflow_dispatch:
 
 jobs:
   ping:
