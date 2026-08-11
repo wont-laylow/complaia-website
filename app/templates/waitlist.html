@@ -1,47 +1,46 @@
 {% extends "base.html" %}
-
+{% block title %}AI Readiness Assessment | Complaia{% endblock %}
 {% block content %}
-<section class="waitlist-page">
-  <h1 class="section-title">Be among the first to experience Osagyefo Esq</h1>
-
-
-    <form method="post" action="/waitlist" class="waitlist-form">
-      <div class="form-field">
-        <label for="first_name">First Name </label>
-        <input id="first_name" name="first_name" type="text" required placeholder="Ama">
+<section class="formpage">
+  <div class="container formgrid">
+    <div class="form-intro">
+      <p class="eyebrow">Complaia / assessment</p>
+      <h1>Start your responsible AI journey.</h1>
+      <p>Tell us a little about your organization and experience with AI. We will follow up with the next steps for your readiness assessment.</p>
+      <ol>
+        <li>Understand your current position</li>
+        <li>Identify practical priorities</li>
+        <li>Build a clear path forward</li>
+      </ol>
+    </div>
+    <form method="post" action="/waitlist" class="assessment-form">
+      <h2>Request your assessment</h2>
+      <div class="form-row">
+        <label>First name
+          <input name="first_name" required placeholder="Ama">
+        </label>
+        <label>Last name
+          <input name="last_name" placeholder="Mensah">
+        </label>
       </div>
-
-      <div class="form-field">
-        <label for="last_name">Last Name (optional)</label>
-        <input id="last_name" name="last_name" type="text" placeholder="Mensah">
-      </div>
-
-      <div class="form-field">
-        <label for="email">Email Address</label>
-        <input id="email" name="email" type="email" required placeholder="you@example.com">
-      </div>
-
-      <div class="form-field">
-        <label for="role">Who are you?</label>
-        <select id="role" name="role" required>
-          <option value="">Select one (optional)</option>
-          <option>Individual</option>
-          <option>Student</option>
-          <option>Lawyer / Legal professional</option>
-          <option>NGO / Civil society</option>
-          <option>Business / Employer</option>
+      <label>Work email
+        <input type="email" name="email" required placeholder="you@company.com">
+      </label>
+      <label>Your role
+        <select name="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option>Executive leadership</option>
+          <option>Risk, legal, or compliance</option>
+          <option>Technology or data</option>
+          <option>People or learning</option>
           <option>Other</option>
         </select>
-      </div>
-
-      <div class="form-field">
-        <label for="notes">What do you look forward to using Osagyefo for? (optional)</label>
-        <textarea id="notes" name="notes" rows="3" placeholder="e.g. landlord issues, workplace rights, etc."></textarea>
-      </div>
-
-      <button type="submit" class="btn-primary">
-        Join the waitlist
-      </button>
+      </label>
+      <label>What is on your mind? <em>(optional)</em>
+        <textarea name="notes" rows="4" placeholder="Tell us about your AI priorities or current challenges."></textarea>
+      </label>
+      <button class="btn btn-primary">Request assessment &rarr;</button>
+      <small>By submitting, you agree to be contacted by Complaia about this assessment.</small>
     </form>
   </div>
 </section>

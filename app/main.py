@@ -80,7 +80,7 @@ async def health():
     return JSONResponse(
         {
             "status": "ok",
-            "service": "osagyefo-esq",
+            "service": "complaia",
             "time": datetime.utcnow().isoformat() + "Z",
         }
     )

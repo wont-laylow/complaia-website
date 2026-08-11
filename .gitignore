@@ -1,6 +1,44 @@
 secrets/
 .env
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .venv/
-.env
+.run/
+
+# Virtual environments
+env/
+venv/
+venv.bak/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+*.eggs/
+pip-wheel-metadata/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Pytest
+.pytest_cache/
+.cache/
+htmlcov/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+.pyre/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# OS
+.DS_Store
