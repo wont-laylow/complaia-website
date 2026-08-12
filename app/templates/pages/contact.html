@@ -1,31 +1,20 @@
-{% extends 'base.html' %}{% set active_page='contact' %}
+{% extends 'base.html' %}
+{% set active_page='contact' %}
 {% block title %}Contact — Complaia{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">Contact</span><h1>Talk to us about responsible AI adoption.</h1><p>Tell us what you are building, where your governance gaps are, or what your team needs help with.</p></div></section>
-<section class="content-section">
-  <div class="container grid-2 contact-layout">
-    <div class="contact-copy">
-      <div class="section-kicker">Start a conversation</div>
-      <h2>What can we help with?</h2>
-      <p>Whether you are building an AI governance programme, preparing for compliance, training your team, or exploring private AI infrastructure, tell us what you need.</p>
-      <div class="contact-points">
-        <span>AI governance and policy</span>
-        <span>Compliance readiness</span>
-        <span>Private AI infrastructure</span>
-        <span>Training and workshops</span>
-      </div>
-    </div>
-    <form class="form-card card" method="post" action="/contact">
-      <div class="form-grid">
-        <div class="form-row">
-          <div class="form-field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
-          <div class="form-field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required></div>
-        </div>
-        <div class="form-field"><label for="organization">Organization</label><input id="organization" name="organization" autocomplete="organization"></div>
-        <div class="form-field"><label for="message">How can we help?</label><textarea id="message" name="message" required></textarea></div>
-        <button class="button button-primary" type="submit">Send message <span aria-hidden="true">→</span></button>
-      </div>
+<section class="contact-page"><div class="container"><div class="contact-panel">
+  <div class="contact-form-wrap"><span class="eyebrow">Contact</span><h1>Let’s make AI work responsibly.</h1><p class="contact-intro">Tell us a little about your organization and we’ll be in touch.</p>
+    <form class="contact-form" method="post" action="/contact">
+      <div class="form-field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+      <div class="form-field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required></div>
+      <div class="form-field"><label for="phone">Phone</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
+      <div class="form-field"><label for="organization-type">Organization type</label><select id="organization-type" name="organization_type" required><option value="" selected disabled>Select an option</option><option value="schools-universities">Schools &amp; Universities</option><option value="ngos-nonprofits">NGOs &amp; Nonprofits</option><option value="business">Business</option></select></div>
+      <div class="form-field"><label for="message">Message</label><textarea id="message" name="message" required></textarea></div>
+      <button class="button button-primary contact-submit" type="submit">Send message <span aria-hidden="true">→</span></button>
     </form>
   </div>
-</section>
+  <aside class="contact-visual" aria-label="Connected network illustration"><div class="contact-visual-copy"><span>Connected by trust</span><p>Governance that brings people, systems and progress into alignment.</p></div>
+    <svg class="contact-network" viewBox="0 0 700 680" fill="none" aria-hidden="true"><defs><linearGradient id="network-line" x1="80" y1="80" x2="620" y2="570" gradientUnits="userSpaceOnUse"><stop stop-color="#A9D8BF" stop-opacity=".28"/><stop offset=".52" stop-color="#74B7C9" stop-opacity=".85"/><stop offset="1" stop-color="#9DDFC1" stop-opacity=".36"/></linearGradient><filter id="node-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter></defs><g stroke="url(#network-line)" stroke-width="1.5"><path d="M98 198 225 112 351 194 507 108 607 219 488 335 351 194 262 326 98 198"/><path d="M225 112 262 326 391 436 488 335 607 219"/><path d="M262 326 136 438 249 556 391 436 536 554 607 219"/><path d="M136 438 391 436 512 631 536 554"/></g><g fill="#79C69A" opacity=".32" filter="url(#node-glow)"><circle cx="225" cy="112" r="24"/><circle cx="488" cy="335" r="28"/><circle cx="391" cy="436" r="28"/></g><g fill="#F5FFFA" stroke="#8FD2AE" stroke-width="2"><circle cx="98" cy="198" r="7"/><circle cx="225" cy="112" r="10"/><circle cx="351" cy="194" r="7"/><circle cx="507" cy="108" r="7"/><circle cx="607" cy="219" r="9"/><circle cx="488" cy="335" r="12"/><circle cx="262" cy="326" r="8"/><circle cx="136" cy="438" r="7"/><circle cx="391" cy="436" r="12"/><circle cx="249" cy="556" r="9"/><circle cx="536" cy="554" r="10"/></g></svg><div class="contact-wave" aria-hidden="true"></div>
+  </aside>
+</div></div></section>
 {% endblock %}
