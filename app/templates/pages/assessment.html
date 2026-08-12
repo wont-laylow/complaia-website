@@ -1,0 +1,28 @@
+{% extends 'base.html' %}{% set active_page='assessment' %}
+{% block title %}AI Readiness Assessment — Complaia{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">AI Readiness Assessment</span><h1>See how ready your organization is for responsible AI.</h1><p>Evaluate governance, data management, security, AI literacy and compliance, then identify the next best actions.</p></div></section>
+<section class="content-section">
+  <div class="container grid-2 assessment-page-layout">
+    <div class="assessment-page-copy">
+      <div class="section-kicker">5-minute assessment</div>
+      <h2>A focused baseline for your AI programme.</h2>
+      <p>Start with a short organizational profile. Your assessment can then guide you through the areas that matter most for responsible adoption and show where to focus next.</p>
+      <div class="assessment-benefits">
+        <span>Governance maturity</span>
+        <span>Data and privacy readiness</span>
+        <span>Security and compliance gaps</span>
+        <span>AI literacy and operating capability</span>
+      </div>
+    </div>
+    <form class="form-card card" method="post" action="/assessment">
+      <div class="form-grid">
+        <div class="form-field"><label for="org">Organization</label><input id="org" name="organization" required></div>
+        <div class="form-field"><label for="role">Your role</label><input id="role" name="role"></div>
+        <div class="form-field"><label for="stage">Current AI adoption stage</label><select id="stage" name="stage"><option>Exploring AI</option><option>Piloting use cases</option><option>Scaling AI</option><option>Established programme</option></select></div>
+        <button class="button button-primary" type="submit">Start assessment <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

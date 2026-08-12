@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% set active_page='services' %}
+{% block title %}AI Governance & Compliance Services — Complaia{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">Services</span><h1>AI governance that works in practice.</h1><p>Build the policy, controls, skills and private infrastructure needed to adopt AI responsibly.</p></div></section>
+{% include 'components/services.html' %}
+{% set cta_title='Need a practical AI governance roadmap?' %}{% set cta_text='We can help you move from scattered AI use to clear ownership, controls and delivery priorities.' %}{% include 'components/cta.html' %}
+{% endblock %}

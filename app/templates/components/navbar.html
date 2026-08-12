@@ -1,0 +1,28 @@
+<header class="site-header" data-header>
+  <div class="container nav-shell">
+    <a href="/" class="footer-logo" aria-label="Complaia home">
+    <img
+        src="{{ url_for('static', path='images/complaia-mark.svg') }}"
+        alt="Complaia"
+        class="footer-logo-image"
+    >
+</a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Toggle navigation" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-navigation" class="nav-links" aria-label="Primary navigation" data-nav>
+      <a href="/" class="{% if active_page == 'home' %}is-active{% endif %}">Home</a>
+      <a href="/about" class="{% if active_page == 'about' %}is-active{% endif %}">About</a>
+      <a href="/services" class="{% if active_page == 'services' %}is-active{% endif %}">Services</a>
+      <a href="/products" class="{% if active_page == 'products' %}is-active{% endif %}">Products</a>
+      <a href="/academy" class="{% if active_page == 'academy' %}is-active{% endif %}">Resources</a>
+      <a href="/contact" class="{% if active_page == 'contact' %}is-active{% endif %}">Contact</a>
+    </nav>
+
+    <a class="button button-primary nav-cta" href="/assessment">
+      <span>Take Our AI Readiness Assessment</span><span class="button-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>

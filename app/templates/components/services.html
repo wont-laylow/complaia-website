@@ -1,0 +1,25 @@
+<section class="services section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-heading">
+      <div class="section-kicker">What We Do</div>
+      <h2 id="services-title">End-to-end AI Governance &amp; Compliance</h2>
+    </div>
+
+    <div class="service-grid">
+      {% set services = [
+        ('shield.svg','AI Governance','Develop responsible AI policies, frameworks, and risk management strategies.'),
+        ('lock.svg','Private AI Infrastructure','Deploy secure, on-premise AI solutions and private LLMs for your organization.'),
+        ('academy.svg','AI Training & Workshops','Upskill your teams with practical AI literacy and governance training.'),
+        ('compliance.svg','AI Compliance','Ensure alignment with regulations and standards like ISO 42001, EU AI Act, and more.'),
+        ('strategy.svg','AI Strategy Consulting','Build a winning AI strategy aligned with your business goals and values.')
+      ] %}
+      {% for icon, title, text in services %}
+      <article class="service-card reveal delay-{{ loop.index0 if loop.index0 < 5 else 4 }}">
+        <div class="icon-box"><img src="{{ url_for('static', path='icons/' ~ icon) }}" alt="" aria-hidden="true"></div>
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

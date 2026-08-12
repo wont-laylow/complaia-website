@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% set active_page='academy' %}
+{% block title %}Academy & Resources — Complaia{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">Academy</span><h1>Build AI literacy across your organization.</h1><p>Practical learning for leaders, teams and practitioners working with AI governance, compliance and responsible adoption.</p></div></section>
+<section class="content-section"><div class="container"><div class="grid-3"><article class="content-card card"><div class="icon-box"><img src="{{ url_for('static', path='icons/academy.svg') }}" alt=""></div><h3 style="margin-top:18px;">Executive AI Governance</h3><p style="margin-top:10px;color:var(--color-muted);">Understand accountability, risk ownership, policy and strategic oversight.</p></article><article class="content-card card"><div class="icon-box"><img src="{{ url_for('static', path='icons/literacy.svg') }}" alt=""></div><h3 style="margin-top:18px;">AI Literacy for Teams</h3><p style="margin-top:10px;color:var(--color-muted);">Help staff use AI tools safely, effectively and with better judgment.</p></article><article class="content-card card"><div class="icon-box"><img src="{{ url_for('static', path='icons/compliance.svg') }}" alt=""></div><h3 style="margin-top:18px;">Compliance Workshops</h3><p style="margin-top:10px;color:var(--color-muted);">Turn standards and regulation into practical implementation steps.</p></article></div></div></section>
+{% include 'components/free_tools.html' %}
+{% include 'components/cta.html' %}
+{% endblock %}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" role="img" aria-labelledby="title desc">
+  <title id="title">Complaia logo mark</title>
+  <desc id="desc">Navy circular C-shaped mark with rising navy bars and a green rising curve.</desc>
+
+  <!-- Transparent background -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer C -->
+    <path
+      d="M 894 372
+         A 358 358 0 1 0 920 805"
+      stroke="#102238"
+      stroke-width="34"
+    />
+
+    <!-- Vertical bars -->
+    <path d="M 460 556 L 460 906" stroke="#102238" stroke-width="34" />
+    <path d="M 664 514 L 664 753" stroke="#102238" stroke-width="34" />
+    <path d="M 865 486 L 865 694" stroke="#102238" stroke-width="34" />
+
+    <!-- Navy rising curve -->
+    <path
+      d="M 307 724
+         C 451 639, 622 587, 786 562
+         C 876 548, 954 548, 1018 555"
+      stroke="#102238"
+      stroke-width="32"
+    />
+
+    <!-- Green rising curve -->
+    <path
+      d="M 392 844
+         C 545 715, 735 659, 866 641
+         C 926 633, 975 633, 1018 635"
+      stroke="#4F7B49"
+      stroke-width="24"
+    />
+  </g>
+</svg>

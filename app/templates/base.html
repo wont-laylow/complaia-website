@@ -2,91 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,shrink-to-fit=no">
-  <meta name="description" content="Complaia helps organizations govern, secure, and scale AI with confidence.">
-  <title>{% block title %}Complaia | Responsible AI{% endblock %}</title>
-  <link rel="stylesheet" href="/static/css/main.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}Complaia helps organizations adopt AI responsibly through governance, compliance, private AI infrastructure and training.{% endblock %}">
+  <title>{% block title %}Complaia{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/variables.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/typography.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/components.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/hero.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/sections.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/animations.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', path='css/responsive.css') }}">
+  {% block head %}{% endblock %}
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="/">
-        <img src="/static/images/image.png" alt="Complaia logo">
-        <span>Complaia</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav class="site-nav">
-        <a href="/">Home</a>
-        <a href="/#services">Services</a>
-        <a href="/#products">Products</a>
-        <a href="/#academy">Academy</a>
-        <a href="/#resources">Resources</a>
-        <a href="/#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <a class="nav-cta" href="/waitlist">Take our AI Readiness Assessment</a>
-    </div>
-  </header>
-
-  <main>{% block content %}{% endblock %}</main>
-
-  <footer id="contact" class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="/">
-          <img src="/static/images/image.png" alt="Complaia logo">
-          <span>Complaia</span>
-        </a>
-        <p>Helping organizations adopt AI responsibly through governance, compliance, education, and secure infrastructure.</p>
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <a href="/#services">Services</a>
-        <a href="/#products">Products</a>
-        <a href="/#academy">Academy</a>
-      </div>
-      <div>
-        <h3>Company</h3>
-        <a href="/#about">About</a>
-        <a href="/#resources">Resources</a>
-        <a href="/waitlist">Readiness assessment</a>
-      </div>
-      <div>
-        <h3>Connect</h3>
-        <a href="mailto:hello@complaia.com">hello@complaia.com</a>
-        <p>For teams building AI that earns trust and scales securely.</p>
-      </div>
-    </div>
-    <div class="container footer-legal">
-      <small>&copy; {{ year }} Complaia. Responsible AI, by design.</small>
-      <span>Privacy · Terms</span>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      var nav = document.querySelector('.site-nav');
-      var toggle = document.querySelector('.menu-toggle');
-
-      if (!nav || !toggle) return;
-
-      toggle.addEventListener('click', function () {
-        var expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!expanded));
-        nav.classList.toggle('open');
-      });
-
-      document.addEventListener('click', function (event) {
-        if (!nav.contains(event.target) && !toggle.contains(event.target)) {
-          nav.classList.remove('open');
-          toggle.setAttribute('aria-expanded', 'false');
-        }
-      });
-    }());
-  </script>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+  {% include 'components/navbar.html' %}
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  {% include 'components/footer.html' %}
+  <script src="{{ url_for('static', path='js/main.js') }}" defer></script>
+  <script src="{{ url_for('static', path='js/animations.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

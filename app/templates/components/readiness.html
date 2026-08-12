@@ -1,0 +1,28 @@
+<section class="assessment section" aria-labelledby="assessment-title">
+  <div class="container">
+    <div class="assessment-panel">
+      <div class="assessment-copy">
+        <h2 id="assessment-title">Ready to Build AI Responsibly?</h2>
+        <div class="short-rule"></div>
+        <p>Take our 5-minute AI Readiness Assessment and discover how prepared your organization is for responsible AI adoption.</p>
+        <a class="button button-primary" href="/assessment"><span>Take Our AI Readiness Assessment</span><span class="button-arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="readiness-dashboard" aria-label="Example AI readiness score dashboard">
+        <div class="score-box">
+          <h3>AI Readiness Score</h3>
+          <div class="score-ring"><div class="score-value">72<small>/100</small></div></div>
+          <p style="text-align:center;font-size:.78rem;color:#6e7683;">Good Start</p>
+        </div>
+        <div class="metrics-box">
+          <h3>Readiness Overview</h3>
+          {% set metrics = [('Governance',80),('Data Management',70),('Security & Privacy',60),('AI Literacy',75),('Compliance',65)] %}
+          {% for label, value in metrics %}
+          <div class="metric"><span>{{ label }}</span><div class="metric-track"><div class="metric-fill" style="width: {{ value }}%"></div></div><strong>{{ value }}%</strong></div>
+          {% endfor %}
+        </div>
+        <div class="next-step"><small>Recommended Next Step</small><strong>Establish an AI governance framework</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
