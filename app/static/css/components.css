@@ -15,7 +15,21 @@
   align-items: center;
   gap: 22px;
 }
-.brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.brand-name {
+  color: #23372d;
+  font-family: var(--font-sans);
+  font-size: 1.12rem;
+  font-weight: 950;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
 
 .nav-links { margin-left: auto; display: flex; align-items: center; gap: 31px; }
 .nav-links a {

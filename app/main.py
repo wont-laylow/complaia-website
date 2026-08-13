@@ -29,22 +29,6 @@ async def services(request: Request):
     )
 
 
-@app.get("/products")
-async def products(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="pages/products.html"
-    )
-
-
-@app.get("/academy")
-async def academy(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="pages/academy.html"
-    )
-
-
 @app.get("/about")
 async def about(request: Request):
     return templates.TemplateResponse(
