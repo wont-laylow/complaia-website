@@ -32,7 +32,7 @@ The Complaia marketing website is built with FastAPI and Jinja2. Contact form su
   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
   ```
 
-Open http://localhost:8000 in your browser. The `/assessment` page explains the current readiness review options; the self-service assessment is not live yet.
+Open http://localhost:8000 in your browser. The retired `/assessment` URL redirects to `/contact`.
 
 **Environment / Configuration**
 

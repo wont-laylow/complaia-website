@@ -3,17 +3,17 @@
     {% if active_page != 'services' %}
     <div class="section-heading">
       <p class="section-kicker">Services</p>
-      <h2 id="services-title">The work behind responsible AI adoption</h2>
-      <p>Start with the decisions and controls your organization needs, then build the capability to keep them working.</p>
+      <h2 id="services-title">Making responsible AI adoption work</h2>
+      <p>Responsible AI adoption requires clear decisions, practical safeguards and teams equipped to use AI well. We help organisations put these in place.</p>
     </div>
     {% endif %}
     <div class="service-grid">
       {% set services = [
-        ('AI governance','Set ownership, decision rights, acceptable use and review practices for AI across the organization.'),
-        ('AI compliance','Map relevant obligations and standards to practical controls, responsibilities and evidence.'),
-        ('Private AI infrastructure','Assess deployment options for sensitive use cases, data boundaries and operational needs.'),
-        ('AI training and workshops','Build practical literacy for leaders, practitioners and teams using AI in their work.'),
-        ('AI strategy consulting','Prioritize use cases, define guardrails and connect AI plans to organizational goals.')
+        ('AI Governance', 'Establish clear policies, responsibilities and oversight to ensure AI is used appropriately across your organisation.'),
+        ('AI Compliance', 'Understand the standards and regulatory requirements that apply to your AI activities, and put the right controls in place to meet them.'),
+        ('Secure AI Adoption', 'Explore secure AI deployment options that protect sensitive information while meeting your organisation’s technical and operational needs.'),
+        ('AI Training and Workshops', 'Help your teams understand AI, recognise its risks and use it confidently and responsibly in their day-to-day work.'),
+        ('AI Strategy Consulting', 'Identify where AI can make a meaningful difference, assess potential risks and develop an adoption strategy aligned with your organisational goals.')
       ] %}
       {% for title, text in services %}
       <article class="service-card">

@@ -171,9 +171,6 @@ def submit_contact(
     )
 
 
-@app.get("/assessment")
-async def assessment(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="pages/assessment.html"
-    )
+@app.get("/assessment", include_in_schema=False)
+async def assessment():
+    return RedirectResponse(url="/contact", status_code=301)

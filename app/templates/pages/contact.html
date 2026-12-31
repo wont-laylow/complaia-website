@@ -1,50 +1,92 @@
 {% extends 'base.html' %}
 {% set active_page = 'contact' %}
-{% block title %}Contact Complaia | Discuss your AI programme{% endblock %}
-{% block meta_description %}Contact Complaia to discuss AI governance, compliance, private AI infrastructure and education.{% endblock %}
+{% block title %}Contact COMPLAIA | Discuss Your AI Needs{% endblock %}
+{% block meta_description %}Talk to COMPLAIA about AI governance, compliance, responsible adoption, training and AI strategy.{% endblock %}
+
 {% block content %}
 <section class="contact-page" aria-labelledby="contact-title">
   <div class="container">
     <div class="contact-panel">
       <div class="contact-form-wrap">
         <p class="eyebrow">Contact</p>
-        <h1 id="contact-title">What are you working through?</h1>
-        <p class="contact-intro">Share a little context about your AI goals or concerns. We will use it to understand what kind of conversation would be useful.</p>
+        <h1 id="contact-title">Let's talk about your AI needs.</h1>
+        <p class="contact-intro">Tell us what you're working on or where you need guidance. We'll help you identify the right next steps.</p>
+
         {% if submitted %}
         <div class="contact-feedback contact-feedback-success" role="status" aria-live="polite">
-          <span class="feedback-label">Confirmation</span>
-          <h2>Message sent</h2>
-          <p>Thanks for reaching out. Your message was sent successfully.</p>
+          <p>We've received your message and will be in touch.</p>
         </div>
         {% endif %}
-        {% if error %}<p class="contact-feedback contact-feedback-error" role="alert">{{ error }}</p>{% endif %}
+
+        {% if error %}
+        <p class="contact-feedback contact-feedback-error" role="alert">{{ error }}</p>
+        {% endif %}
+
         <form class="contact-form" method="post" action="{{ url_for('submit_contact') }}">
           <div class="contact-form-row">
-            <div class="form-field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="120" value="{{ form_data.name }}" required></div>
-            <div class="form-field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="320" value="{{ form_data.email }}" required></div>
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="120" value="{{ form_data.name }}" required>
+            </div>
+            <div class="form-field">
+              <label for="email">Work email</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="320" value="{{ form_data.email }}" required>
+            </div>
           </div>
+
           <div class="contact-form-row">
-            <div class="form-field"><label for="phone">Phone <span>(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="80" value="{{ form_data.phone }}"></div>
-            <div class="form-field"><label for="organization-type">Organization type</label><select id="organization-type" name="organization_type" required>
-              <option value="" disabled {% if not form_data.organization_type %}selected{% endif %}>Select an option</option>
-              <option value="schools-universities" {% if form_data.organization_type == 'schools-universities' %}selected{% endif %}>Schools and universities</option>
-              <option value="businesses" {% if form_data.organization_type == 'businesses' %}selected{% endif %}>Businesses</option>
-              <option value="ngos-nonprofits" {% if form_data.organization_type == 'ngos-nonprofits' %}selected{% endif %}>NGOs and nonprofits</option>
-            </select></div>
+            <div class="form-field">
+              <label for="phone">Phone <span>(optional)</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="80" value="{{ form_data.phone }}">
+            </div>
+            <div class="form-field">
+              <label for="organization-type">Organization type</label>
+              <select id="organization-type" name="organization_type" required>
+                <option value="" disabled {% if not form_data.organization_type %}selected{% endif %}>Select an option</option>
+                <option value="schools-universities" {% if form_data.organization_type == 'schools-universities' %}selected{% endif %}>Schools and universities</option>
+                <option value="businesses" {% if form_data.organization_type == 'businesses' %}selected{% endif %}>Businesses</option>
+                <option value="ngos-nonprofits" {% if form_data.organization_type == 'ngos-nonprofits' %}selected{% endif %}>NGOs and nonprofits</option>
+              </select>
+            </div>
           </div>
-          <div class="form-field"><label for="message">What would you like to discuss?</label><textarea id="message" name="message" maxlength="5000" required>{{ form_data.message }}</textarea></div>
+
+          <div class="form-field">
+            <label for="message">What would you like to discuss?</label>
+            <textarea id="message" name="message" maxlength="5000" required>{{ form_data.message }}</textarea>
+          </div>
+
           <p class="contact-privacy">Please do not include confidential or sensitive personal information in this form.</p>
           <button class="button button-primary" type="submit">Send message <span aria-hidden="true">&rarr;</span></button>
         </form>
       </div>
+
       <aside class="contact-topics" aria-labelledby="contact-topics-title">
-        <p class="section-kicker">Areas we work in</p>
-        <h2 id="contact-topics-title">Bring the question you have.</h2>
-        <p>We can discuss the practical governance and implementation work around your AI plans.</p>
+        <p class="section-kicker">How we can help</p>
+        <h2 id="contact-topics-title">Start with the question you have.</h2>
+        <p>Whether you're exploring AI adoption or strengthening existing practices, we can help you work through the decisions.</p>
+
         <ol class="evidence-list">
-          <li><span class="evidence-number">01</span><div><strong>Governance and compliance</strong><small>Ownership, controls and evidence</small></div></li>
-          <li><span class="evidence-number">02</span><div><strong>Private AI infrastructure</strong><small>Deployment and data boundaries</small></div></li>
-          <li><span class="evidence-number">03</span><div><strong>Education and strategy</strong><small>Team capability and priorities</small></div></li>
+          <li>
+            <span class="evidence-number">01</span>
+            <div>
+              <strong>AI governance and compliance</strong>
+              <small>Policies, oversight and practical controls</small>
+            </div>
+          </li>
+          <li>
+            <span class="evidence-number">02</span>
+            <div>
+              <strong>Secure AI adoption</strong>
+              <small>Deployment choices and data protection</small>
+            </div>
+          </li>
+          <li>
+            <span class="evidence-number">03</span>
+            <div>
+              <strong>Training and strategy</strong>
+              <small>Team readiness and adoption priorities</small>
+            </div>
+          </li>
         </ol>
       </aside>
     </div>
