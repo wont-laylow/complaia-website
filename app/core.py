@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     # ==== Google Sheets ====
-    GOOGLE_SHEET_URL: str
+    GOOGLE_SHEET_URL: str = ""
     SERVICE_ACCOUNT_FILE: str = str(
         Path(__file__).resolve().parent.parent / "secrets" / "service_account.json"
     )

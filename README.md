@@ -1,12 +1,12 @@
-# Osagyefo Website
+# Complaia Website
 
-A small FastAPI app that serves a landing page with a waitlist form and writes submissions to a Google Sheet.
+The Complaia marketing website is built with FastAPI and Jinja2. Contact form submissions are appended to a configured Google Sheet.
 
 **Tech stack**: FastAPI, Jinja2 templates, gspread (Google Sheets), uvicorn
 
 **What it does**
 
-- **Waitlist form**: Presents a form at `/waitlist` and appends submissions to a connected Google Sheet.
+- **Contact form**: Presents a form at `/contact` and appends submissions to the first worksheet of the configured Google Sheet.
 - **Static site**: Serves CSS and images from `app/static` and HTML templates from `app/templates`.
 
 **Quick Start (Windows / PowerShell)**
@@ -32,13 +32,13 @@ A small FastAPI app that serves a landing page with a waitlist form and writes s
   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
   ```
 
-Open http://localhost:8000 in your browser. The waitlist form is at `/waitlist` and the thank-you page is `/thank-you`.
+Open http://localhost:8000 in your browser. The assessment page at `/assessment` is currently marked as coming soon.
 
 **Environment / Configuration**
 
-The app uses pydantic settings and reads `.env` from the repository root. The following variables are relevant:
+The app uses Pydantic settings and reads `.env` from the repository root. Google Sheets is used by the contact form:
 
-- `GOOGLE_SHEET_URL`: URL of the Google Sheet to append rows to (required).
+- `GOOGLE_SHEET_URL`: URL of the Google Sheet to append contact submissions to.
 - `SERVICE_ACCOUNT_FILE`: Path to a local service account JSON file (optional — defaults to `secrets/service_account.json`).
 - `GOOGLE_SERVICE_ACCOUNT_JSON`: JSON string of a Google service account (optional — if provided, the app will use this for production-style deployments).
 
@@ -68,14 +68,16 @@ Examples
 
 - `app/main.py`: FastAPI application and route handlers.
 - `app/core.py`: Settings (pydantic BaseSettings) and `.env` loading.
-- `app/templates/`: Jinja2 HTML templates (`index.html`, `waitlist.html`, `thank_you.html`).
+- `app/templates/`: Jinja2 page and component templates.
 - `app/static/`: CSS and images.
 - `secrets/service_account.json`: (not committed) Google service account credentials used to access Sheets.
 
-**Logging & health**
+The first worksheet is used. If it is empty, the app writes a header row before the first submission. Share the spreadsheet with the service account email and grant it edit access.
 
-- The app logs to standard output using Python `logging`.
-- Health-check endpoint: `GET /health` (returns JSON status).
+**Contact form behavior**
+
+- Successful submissions are redirected back to `/contact` with a confirmation message.
+- If Google Sheets is not configured or cannot be reached, the form keeps the entered values and displays an error instead of reporting success.
 
 **Troubleshooting**
 

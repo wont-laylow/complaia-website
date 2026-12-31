@@ -87,16 +87,6 @@
   background: radial-gradient(circle, rgba(95, 132, 196, .2), rgba(95,132,196,.08) 46%, transparent 74%);
 }
 
-.hero-network {
-  position: absolute;
-  top: 20px;
-  right: -20px;
-  width: min(44vw, 670px);
-  height: auto;
-  opacity: .64;
-  animation: networkFloat 10s ease-in-out infinite;
-}
-
 .hero-wave {
   position: absolute;
   z-index: 1;
@@ -118,35 +108,14 @@
   mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.12) 18%, rgba(0,0,0,.7) 70%, #000 100%);
 }
 
-@keyframes networkFloat {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(-7px, 7px, 0); }
-}
-
-/* Enterprise hero network refinement */
+/* Hero layout */
 .hero { min-height: 555px; }
 .hero-inner { min-height: 555px; padding: 54px 0 78px; }
-.hero-network { top: 11px; right: -35px; width: min(47vw, 730px); opacity: .76; animation: networkFloat 12s ease-in-out infinite; }
-.network-links { stroke-width: 1.25; }
-.network-rings { transform-origin: 410px 255px; animation: networkBreathe 12s ease-in-out infinite; }
-.network-pulse { opacity: .38; transform-origin: 410px 255px; animation: networkPulse 5.5s ease-in-out infinite; }
-.network-nodes circle { vector-effect: non-scaling-stroke; }
 .hero-wave { bottom: -13px; height: 252px; }
-@keyframes networkBreathe { 0%, 100% { opacity: .7; transform: scale(.985); } 50% { opacity: 1; transform: scale(1.015); } }
-@keyframes networkPulse { 0%, 100% { opacity: .25; transform: scale(.94); } 50% { opacity: .52; transform: scale(1.04); } }
 @media (max-width: 860px) { .hero { min-height: 545px; } .hero-inner { min-height: 545px; padding: 54px 0 72px; } }
-@media (prefers-reduced-motion: reduce) { .network-rings, .network-pulse { animation: none; } }
-/* AI governance system illustration */
-.hero { min-height: 585px; }
-.hero-inner { min-height: 585px; padding: 58px 0 92px; }
-.hero-network { top: 15px; right: -30px; width: min(48vw, 750px); opacity: .9; }
-.governance-network .governance-links { stroke-dasharray: 3 5; }
-.governance-network .governance-orbits { transform-origin: 410px 268px; animation: governanceOrbit 14s ease-in-out infinite; }
-.governance-network .ai-core { transform-origin: 410px 268px; animation: governanceCore 7s ease-in-out infinite; }
-.governance-network .governance-node { transform-origin: 410px 268px; animation: governanceNodes 10s ease-in-out infinite; }
-.hero-wave { bottom: -18px; height: 228px; opacity: .8; }
-@keyframes governanceOrbit { 0%, 100% { opacity: .66; transform: scale(.985); } 50% { opacity: 1; transform: scale(1.01); } }
-@keyframes governanceCore { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
-@keyframes governanceNodes { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
-@media (max-width: 860px) { .hero { min-height: 560px; } .hero-inner { min-height: 560px; padding: 56px 0 82px; } }
-@media (prefers-reduced-motion: reduce) { .governance-network .governance-orbits, .governance-network .ai-core, .governance-network .governance-node { animation: none; } }
+/* Governance hero spacing and background */
+.hero.hero-governance { min-height: 592px; }
+.hero-governance .hero-inner { min-height: 592px; padding: 58px 0 88px; }
+.hero-governance .hero-wave { bottom: -30px; height: 178px; opacity: .48; }
+.hero-governance .hero-dot-grid { height: 112px; opacity: .17; }
+@media (max-width: 860px) { .hero.hero-governance { min-height: 560px; } .hero-governance .hero-inner { min-height: 560px; padding: 56px 0 80px; } }

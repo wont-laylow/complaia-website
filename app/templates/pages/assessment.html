@@ -5,9 +5,9 @@
 <section class="content-section">
   <div class="container grid-2 assessment-page-layout">
     <div class="assessment-page-copy">
-      <div class="section-kicker">5-minute assessment</div>
+      <div class="section-kicker">Assessment preview</div>
       <h2>A focused baseline for your AI programme.</h2>
-      <p>Start with a short organizational profile. Your assessment can then guide you through the areas that matter most for responsible adoption and show where to focus next.</p>
+      <p>We are preparing a guided assessment to help organizations identify practical next steps for responsible AI adoption.</p>
       <div class="assessment-benefits">
         <span>Governance maturity</span>
         <span>Data and privacy readiness</span>
@@ -15,14 +15,12 @@
         <span>AI literacy and operating capability</span>
       </div>
     </div>
-    <form class="form-card card" method="post" action="/assessment">
-      <div class="form-grid">
-        <div class="form-field"><label for="org">Organization</label><input id="org" name="organization" required></div>
-        <div class="form-field"><label for="role">Your role</label><input id="role" name="role"></div>
-        <div class="form-field"><label for="stage">Current AI adoption stage</label><select id="stage" name="stage"><option>Exploring AI</option><option>Piloting use cases</option><option>Scaling AI</option><option>Established programme</option></select></div>
-        <button class="button button-primary" type="submit">Start assessment <span aria-hidden="true">→</span></button>
-      </div>
-    </form>
+    <aside class="assessment-coming-soon card" aria-labelledby="assessment-coming-title">
+      <span class="section-kicker">Coming soon</span>
+      <h2 id="assessment-coming-title">Your readiness assessment is on its way.</h2>
+      <p>We are building a practical assessment across governance, privacy, security, compliance, and AI literacy.</p>
+      <a class="button button-primary" href="/contact">Talk to our team</a>
+    </aside>
   </div>
 </section>
 {% endblock %}

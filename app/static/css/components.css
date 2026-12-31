@@ -72,8 +72,6 @@
 .button-primary:hover { box-shadow: 0 14px 28px rgba(8, 30, 58, .22); }
 .button-secondary { color: var(--color-ink); background: white; border-color: #dce3e9; }
 .button-arrow { font-size: 1.15em; line-height: 1; }
-.nav-cta { margin-left: 8px; white-space: nowrap; min-height: 46px; font-size: .78rem; padding-inline: 17px; }
-
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -117,6 +115,9 @@
 .icon-box img { width: 25px; height: 25px; }
 
 .form-card { padding: 28px; }
+.assessment-coming-soon { align-self: center; padding: clamp(26px, 4vw, 42px); }
+.assessment-coming-soon h2 { margin-top: 12px; }
+.assessment-coming-soon p { margin: 14px 0 22px; color: var(--color-muted); line-height: 1.65; }
 .form-grid { display: grid; gap: 18px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .form-field { display: grid; gap: 7px; }
