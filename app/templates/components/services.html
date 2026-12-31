@@ -1,21 +1,23 @@
-<section class="services section" aria-labelledby="services-title">
+<section class="services section" aria-labelledby="{% if active_page == 'services' %}services-page-title{% else %}services-title{% endif %}">
   <div class="container">
+    {% if active_page != 'services' %}
     <div class="section-heading">
-      <div class="section-kicker">What We Do</div>
-      <h2 id="services-title">End-to-end AI Governance &amp; Compliance</h2>
+      <p class="section-kicker">Services</p>
+      <h2 id="services-title">The work behind responsible AI adoption</h2>
+      <p>Start with the decisions and controls your organization needs, then build the capability to keep them working.</p>
     </div>
-
+    {% endif %}
     <div class="service-grid">
       {% set services = [
-        ('shield.svg','AI Governance','Develop responsible AI policies, frameworks, and risk management strategies.'),
-        ('lock.svg','Private AI Infrastructure','Deploy secure, on-premise AI solutions and private LLMs for your organization.'),
-        ('academy.svg','AI Training & Workshops','Upskill your teams with practical AI literacy and governance training.'),
-        ('compliance.svg','AI Compliance','Ensure alignment with regulations and standards like ISO 42001, EU AI Act, and more.'),
-        ('strategy.svg','AI Strategy Consulting','Build a winning AI strategy aligned with your business goals and values.')
+        ('AI governance','Set ownership, decision rights, acceptable use and review practices for AI across the organization.'),
+        ('AI compliance','Map relevant obligations and standards to practical controls, responsibilities and evidence.'),
+        ('Private AI infrastructure','Assess deployment options for sensitive use cases, data boundaries and operational needs.'),
+        ('AI training and workshops','Build practical literacy for leaders, practitioners and teams using AI in their work.'),
+        ('AI strategy consulting','Prioritize use cases, define guardrails and connect AI plans to organizational goals.')
       ] %}
-      {% for icon, title, text in services %}
-      <article class="service-card reveal delay-{{ loop.index0 if loop.index0 < 5 else 4 }}">
-        <div class="icon-box"><img src="{{ url_for('static', path='icons/' ~ icon) }}" alt="" aria-hidden="true"></div>
+      {% for title, text in services %}
+      <article class="service-card">
+        <span class="service-index">{{ '%02d'|format(loop.index) }}</span>
         <h3>{{ title }}</h3>
         <p>{{ text }}</p>
       </article>

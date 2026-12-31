@@ -1,7 +1,12 @@
-{% extends 'base.html' %}{% set active_page='services' %}
-{% block title %}AI Governance & Compliance Services — Complaia{% endblock %}
+{% extends 'base.html' %}
+{% set active_page = 'services' %}
+{% block title %}AI governance and compliance services | Complaia{% endblock %}
+{% block meta_description %}Practical AI governance, compliance, private infrastructure, training and strategy support for organizations adopting AI.{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">Services</span><h1>AI governance that works in practice.</h1><p>Build the policy, controls, skills and private infrastructure needed to adopt AI responsibly.</p></div></section>
+<section class="page-hero"><div class="container"><h1 id="services-page-title">The work behind responsible AI adoption</h1><p>Start with the decisions and controls your organization needs, then build the capability to keep them working.</p></div></section>
 {% include 'components/services.html' %}
-{% set cta_title='Need a practical AI governance roadmap?' %}{% set cta_text='We can help you move from scattered AI use to clear ownership, controls and delivery priorities.' %}{% include 'components/cta.html' %}
+{% set cta_title = 'Where does your AI programme need clarity?' %}
+{% set cta_text = 'Tell us what you are working through and we can discuss a practical next step.' %}
+{% set cta_label = 'Talk to Complaia' %}
+{% include 'components/cta.html' %}
 {% endblock %}

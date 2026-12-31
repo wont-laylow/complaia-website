@@ -32,7 +32,7 @@ The Complaia marketing website is built with FastAPI and Jinja2. Contact form su
   uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
   ```
 
-Open http://localhost:8000 in your browser. The assessment page at `/assessment` is currently marked as coming soon.
+Open http://localhost:8000 in your browser. The `/assessment` page explains the current readiness review options; the self-service assessment is not live yet.
 
 **Environment / Configuration**
 
@@ -78,6 +78,10 @@ The first worksheet is used. If it is empty, the app writes a header row before 
 
 - Successful submissions are redirected back to `/contact` with a confirmation message.
 - If Google Sheets is not configured or cannot be reached, the form keeps the entered values and displays an error instead of reporting success.
+
+**Design direction**
+
+- The website's design direction was informed by [Unslop](https://github.com/heydamir/unslop), adapted under CC BY.
 
 **Troubleshooting**
 

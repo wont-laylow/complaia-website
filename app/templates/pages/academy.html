@@ -1,8 +1,17 @@
-{% extends 'base.html' %}{% set active_page='academy' %}
-{% block title %}Academy & Resources — Complaia{% endblock %}
+{% extends 'base.html' %}
+{% set active_page = '' %}
+{% block title %}AI education and workshops | Complaia Academy{% endblock %}
+{% block meta_description %}Practical AI literacy and governance learning for leaders, practitioners and teams.{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">Academy</span><h1>Build AI literacy across your organization.</h1><p>Practical learning for leaders, teams and practitioners working with AI governance, compliance and responsible adoption.</p></div></section>
-<section class="content-section"><div class="container"><div class="grid-3"><article class="content-card card"><div class="icon-box"><img src="{{ url_for('static', path='icons/academy.svg') }}" alt=""></div><h3 style="margin-top:18px;">Executive AI Governance</h3><p style="margin-top:10px;color:var(--color-muted);">Understand accountability, risk ownership, policy and strategic oversight.</p></article><article class="content-card card"><div class="icon-box"><img src="{{ url_for('static', path='icons/literacy.svg') }}" alt=""></div><h3 style="margin-top:18px;">AI Literacy for Teams</h3><p style="margin-top:10px;color:var(--color-muted);">Help staff use AI tools safely, effectively and with better judgment.</p></article><article class="content-card card"><div class="icon-box"><img src="{{ url_for('static', path='icons/compliance.svg') }}" alt=""></div><h3 style="margin-top:18px;">Compliance Workshops</h3><p style="margin-top:10px;color:var(--color-muted);">Turn standards and regulation into practical implementation steps.</p></article></div></div></section>
+<section class="page-hero"><div class="container"><p class="eyebrow">Academy</p><h1>Help people make better decisions with AI.</h1><p>Practical learning topics for leaders, practitioners and teams working with AI governance, compliance and responsible adoption.</p></div></section>
+<section class="section"><div class="container content-grid">
+  <article class="content-card"><span class="service-index">01</span><h2>Executive AI governance</h2><p>Accountability, risk ownership, policy and strategic oversight for organizational leaders.</p></article>
+  <article class="content-card"><span class="service-index">02</span><h2>AI literacy for teams</h2><p>Safe use, verification, data handling and sound judgment in everyday AI-assisted work.</p></article>
+  <article class="content-card"><span class="service-index">03</span><h2>Compliance workshops</h2><p>Translate relevant standards and regulatory obligations into responsibilities and practical controls.</p></article>
+</div></section>
 {% include 'components/free_tools.html' %}
+{% set cta_title = 'Looking for learning for your team?' %}
+{% set cta_text = 'Tell us about your audience and the decisions they need to make with AI.' %}
+{% set cta_label = 'Discuss team training' %}
 {% include 'components/cta.html' %}
 {% endblock %}

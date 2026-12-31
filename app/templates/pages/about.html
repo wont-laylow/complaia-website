@@ -1,7 +1,14 @@
-{% extends 'base.html' %}{% set active_page='about' %}
-{% block title %}About — Complaia{% endblock %}
+{% extends 'base.html' %}
+{% set active_page = '' %}
+{% block title %}Complaia | Responsible AI in practice{% endblock %}
+{% block meta_description %}Learn about Complaia's practical approach to AI governance, compliance, private infrastructure and education.{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">About Complaia</span><h1>Responsible AI should be usable, not theoretical.</h1><p>We help organizations bring governance, compliance, security and practical adoption together in one operating model.</p></div></section>
-<section class="content-section"><div class="container grid-2"><div class="content-card card"><div class="section-kicker">Our Approach</div><h2 style="font-size:2rem;margin-top:10px;">Build confidence before scale.</h2><p style="margin-top:16px;">Complaia focuses on practical controls, clear accountability, staff capability and secure implementation. That makes responsible AI easier to apply across real teams and real workflows.</p></div><div class="content-card card"><div class="section-kicker">Our Focus</div><h2 style="font-size:2rem;margin-top:10px;">Governance, trust and impact.</h2><p style="margin-top:16px;">The goal is not governance for its own sake. It is safer adoption, better decisions, stronger data protection and clearer organizational responsibility.</p></div></div></section>
+<section class="page-hero"><div class="container"><p class="eyebrow">Our approach</p><h1>Responsible AI should work in day-to-day practice.</h1><p>Complaia brings governance, compliance, private AI infrastructure and education together to help organizations adopt AI with clearer responsibilities.</p></div></section>
+<section class="section"><div class="container content-grid">
+  <article class="content-card"><p class="section-kicker">How we work</p><h2>Start with the decisions people need to make.</h2><p>Useful governance makes ownership, review and escalation clear. It connects policies to the people and processes responsible for applying them.</p></article>
+  <article class="content-card"><p class="section-kicker">What we focus on</p><h2>Controls that fit the work.</h2><p>Risk, compliance, data protection and staff capability need to be considered alongside the use case and its operating context.</p></article>
+</div></section>
+{% set cta_title = 'Working through an AI decision?' %}
+{% set cta_text = 'Share the context and we can talk through the governance, compliance or implementation questions involved.' %}
 {% include 'components/cta.html' %}
 {% endblock %}

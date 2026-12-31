@@ -1,8 +1,12 @@
-{% extends 'base.html' %}{% set active_page='products' %}
-{% block title %}Products — Complaia{% endblock %}
+{% extends 'base.html' %}
+{% set active_page = '' %}
+{% block title %}AI governance tools and resources | Complaia{% endblock %}
+{% block meta_description %}Explore the assessment, governance and private AI work Complaia can discuss with your organization.{% endblock %}
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">Products</span><h1>Tools that make responsible AI easier to operationalize.</h1><p>Assess readiness, structure governance and support safer deployment with practical Complaia products.</p></div></section>
+<section class="page-hero"><div class="container"><p class="eyebrow">Tools and resources</p><h1>Make governance easier to put into practice.</h1><p>Explore useful starting points for readiness, decision records and safer AI use. Contact Complaia to confirm current availability.</p></div></section>
 {% include 'components/products.html' %}
-{% include 'components/free_tools.html' %}
+{% set cta_title = 'Need something for a specific use case?' %}
+{% set cta_text = 'Contact Complaia to discuss your current priorities and confirm what support is available.' %}
+{% set cta_label = 'Discuss your needs' %}
 {% include 'components/cta.html' %}
 {% endblock %}
