@@ -1,12 +1,23 @@
 import logging
 import re
+from pathlib import Path
 
-from fastapi import FastAPI, Form, Request
-from fastapi.responses import RedirectResponse
-from fastapi.staticfiles import StaticFiles
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.templating import Jinja2Templates
 
-from app.google_sheets import append_contact_submission
+if __package__:
+    from .core import request_setting
+    from .google_sheets import (
+        append_contact_submission,
+        append_contact_submission_worker,
+    )
+else:
+    from core import request_setting
+    from google_sheets import (
+        append_contact_submission,
+        append_contact_submission_worker,
+    )
 
 app = FastAPI()
 logger = logging.getLogger(__name__)
@@ -25,13 +36,8 @@ CONTACT_ORGANIZATION_TYPES = {
 }
 CONTACT_EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s]+\.[^@\s]+")
 
-app.mount(
-    "/static",
-    StaticFiles(directory="app/static"),
-    name="static"
-)
-
-templates = Jinja2Templates(directory="app/templates")
+STATIC_DIRECTORY = Path(__file__).parent / "static"
+templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
 
 
 def contact_template_response(
@@ -61,6 +67,25 @@ async def home(request: Request):
         request=request,
         name="pages/home.html"
     )
+
+
+@app.get("/static/{path:path}", name="static")
+async def static_asset(path: str, request: Request):
+    worker_env = request.scope.get("env")
+    if worker_env is not None:
+        response = await worker_env.ASSETS.fetch(f"https://assets.local/{path}")
+        body = await response.bytes()
+        return Response(
+            content=body,
+            status_code=response.status,
+            headers=response.headers,
+        )
+
+    static_root = STATIC_DIRECTORY.resolve()
+    asset_path = (static_root / path).resolve()
+    if not asset_path.is_relative_to(static_root) or not asset_path.is_file():
+        raise HTTPException(status_code=404)
+    return FileResponse(asset_path)
 
 
 @app.get("/services")
@@ -106,7 +131,7 @@ async def contact(request: Request, submitted: bool = False):
 
 
 @app.post("/contact", name="submit_contact")
-def submit_contact(
+async def submit_contact(
     request: Request,
     name: str = Form(default=""),
     email: str = Form(default=""),
@@ -155,7 +180,18 @@ def submit_contact(
         ],
     }
     try:
-        append_contact_submission(submission)
+        worker_env = request.scope.get("env")
+        if worker_env is not None:
+            await append_contact_submission_worker(
+                submission,
+                sheet_url=request_setting(request, "GOOGLE_SHEET_URL"),
+                service_account_json=request_setting(
+                    request,
+                    "GOOGLE_SERVICE_ACCOUNT_JSON",
+                ),
+            )
+        else:
+            append_contact_submission(submission)
     except Exception:
         logger.exception("Could not save a contact inquiry to Google Sheets")
         return contact_template_response(

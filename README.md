@@ -21,7 +21,7 @@ The Complaia marketing website is built with FastAPI and Jinja2. Contact form su
 - Install dependencies:
 
   ```powershell
-  pip install -r requirements.txt
+  pip install -r requirements-local.txt
   ```
 
 - Configure environment (see Environment section). The app reads `.env` by default.
@@ -88,6 +88,36 @@ The first worksheet is used. If it is empty, the app writes a header row before 
 - If you see `GOOGLE_SHEET_URL is not set`, confirm `.env` is present and `GOOGLE_SHEET_URL` is set.
 - If authorization fails, verify that the service account JSON is valid and that the Google Sheet has been shared with the service account email.
 - For local debugging, ensure the path in `SERVICE_ACCOUNT_FILE` is correct and readable by your user.
+
+**Cloudflare deployment**
+
+This project deploys as a Python Worker with Workers Static Assets. The standard Pages static upload does not run the FastAPI application. `wrangler.jsonc` points to `app/worker_entry.py`, which exposes the FastAPI app through Cloudflare's ASGI adapter. The local-only `requirements-local.txt` is separate from Worker dependencies because Pywrangler reads `pyproject.toml` and rejects a `requirements.txt` in the project root.
+
+Requirements:
+
+- Install Node.js and `uv` on the deployment machine.
+- In `wrangler.jsonc`, keep `assets.directory` pointed at `app/static`. The Worker maps those files to the existing `/static/...` URLs.
+- Set `GOOGLE_SHEET_URL` as a Worker variable.
+- Set `GOOGLE_SERVICE_ACCOUNT_JSON` as a Worker secret. Do not upload `secrets/service_account.json` or put service account JSON in `wrangler.jsonc`.
+- Share the target Google Sheet with the service account email and grant it edit access.
+
+Authenticate Wrangler with `uv run pywrangler login`. Set `GOOGLE_SHEET_URL` in the Worker’s Variables and Secrets settings. After creating the Worker, add the JSON credential interactively with `uv run pywrangler secret put GOOGLE_SERVICE_ACCOUNT_JSON` (or add it through the dashboard’s secret field).
+
+For a local Cloudflare Worker preview, create an untracked `.dev.vars` file in the repository root with `GOOGLE_SHEET_URL` and `GOOGLE_SERVICE_ACCOUNT_JSON`. The service account JSON value must be on one line. For local Uvicorn development, the existing `.env` and service-account file configuration continue to work.
+
+From the repository root:
+
+```powershell
+uv run pywrangler dev
+```
+
+Open the local URL printed by Pywrangler and check the pages and static assets. The contact form needs the Google credentials above to save a submission. After the Worker account is authenticated and production variables/secrets are configured, deploy with:
+
+```powershell
+uv run pywrangler deploy
+```
+
+The Worker uses Cloudflare's `fetch` API and Google's Sheets REST API for contact submissions. It does not use the local service-account file or `gspread` in the deployed runtime. Pywrangler must be able to resolve and bundle the Python dependencies in `pyproject.toml`; Python package availability on Workers can differ from a normal virtual environment.
 
 **Next steps / suggestions**
 

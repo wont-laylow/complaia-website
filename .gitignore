@@ -4,7 +4,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv-workers/
 .run/
+.wrangler/
+/.dev.vars
+/.dev.vars.*
+/python_modules/
+pylock.toml
 
 # Virtual environments
 env/

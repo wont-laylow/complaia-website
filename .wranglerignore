@@ -1,0 +1,10 @@
+.env
+.env.*
+.dev.vars*
+secrets/
+.venv/
+.venv-workers/
+.run/
+__pycache__/
+*.py[cod]
+node_modules/

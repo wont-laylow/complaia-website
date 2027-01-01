@@ -4,4 +4,17 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "fastapi==0.120.4",
+    "google-auth==2.41.1",
+    "Jinja2==3.1.6",
+    "pydantic-settings==2.10.1",
+    "python-dotenv==1.1.1",
+    "python-multipart",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py==1.17.11",
+    "workers-runtime-sdk==1.9.7",
+]

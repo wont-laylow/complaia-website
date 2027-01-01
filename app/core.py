@@ -20,3 +20,17 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
+
+
+def request_setting(request, name: str):
+    """Read a Cloudflare binding when running on Workers, else local settings."""
+    worker_env = request.scope.get("env")
+    if worker_env is not None:
+        try:
+            value = getattr(worker_env, name)
+        except AttributeError:
+            value = None
+        if value is not None:
+            return str(value)
+
+    return getattr(settings, name)
